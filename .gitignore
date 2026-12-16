@@ -29,3 +29,5 @@ results_archive/
 
 # Python bytecode.
 __pycache__/
+# run.sh output.
+out/

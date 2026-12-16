@@ -39,35 +39,69 @@ testcase directory (`clk_tree.structure`, `buf.lib`, `SS_delay.rpt`,
 `make testcase-description` writes the small worked example from the problem
 statement to `testcase0/`, which is enough to check that the build works.
 
-## Requirements
+## Hardware and environment
 
-- Linux, g++ with C++17 and OpenMP (tested with g++ 13.3)
-- For the GPU flow: an NVIDIA GPU with CUDA, Python 3.12 and the packages in
-  `requirements.txt` (PyTorch 2.11, fp64 kernels)
+All experiments in the paper ran on one host with a 64-core (128-thread) AMD
+EPYC 9575F CPU and one NVIDIA GeForce RTX 5090 GPU. The GPU implementation uses
+PyTorch 2.11 with CUDA 12.8. End-to-end runtimes include file I/O.
+
+| component | version used for the paper |
+|---|---|
+| CPU | AMD EPYC 9575F, 1 socket, 64 cores / 128 threads, 1 NUMA node, 256 MiB L3 |
+| Memory | 314 GiB |
+| GPU | NVIDIA GeForce RTX 5090 (32 GB), driver 575.57.08; one GPU per run |
+| OS | Ubuntu 24.04.2 LTS, Linux 6.8 |
+| C++ | g++ 13.3.0, GNU make 4.3; flags `-std=c++17 -pthread -Ofast -fopenmp` (no `-march`) |
+| Python | 3.12.3; PyTorch 2.11.0 (CUDA 12.8 build), NumPy 2.5.4, Matplotlib 3.11.2 |
+
+CPU timings in the paper use 64 OpenMP threads pinned to the 64 physical cores
+(`taskset -c 0-63`, `OMP_PROC_BIND=close OMP_PLACES=cores`). The GPU trainer
+computes in fp64 and runs in PyTorch's deterministic mode. More detail is in
+`paper_experiments/ENVIRONMENT.md`.
+
+**Minimum to run.** The CPU flow needs Linux, a C++17 compiler with OpenMP and
+GNU make; it has no other dependencies. The GPU flow also needs an NVIDIA GPU
+with a CUDA driver, Python 3.12 and the packages in `requirements.txt`. Other
+GPUs should work but were not tested, and runtimes will differ from the paper.
+
+## Build
 
 ```sh
-make                                  # builds ./cadd0037
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+./build.sh            # C++ flow: ./cadd0037
+./build.sh --gpu      # also creates .venv/ with PyTorch for the GPU trainer
+./build.sh --all      # also the profiling binary and the C++ unit tests
 ```
+
+`build.sh --gpu` installs `requirements.txt` with pip. If pip picks a PyTorch
+wheel for a different CUDA version, point it at the CUDA 12.8 wheels:
+`PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cu128 ./build.sh --gpu`.
+`make` alone also builds `./cadd0037`.
 
 ## Running
 
-CPU only, under the contest's 600 s limit:
-
 ```sh
-./cadd0037 <testcase_dir> <output_file>
+./run.sh testcase0                                            # CPU flow, contest time budget
+CUDA_VISIBLE_DEVICES=0 ./run.sh --mode gpu benchmark16        # GPU flow, research schedule
+CUDA_VISIBLE_DEVICES=0 ./run.sh --mode gpu-contest benchmark16  # GPU flow, 600 s contest limit
+OMP_NUM_THREADS=64 ./run.sh --mode cpu-research benchmark16   # research schedule on the CPU
 ```
 
-Full flow with every optimization stage trained on the GPU:
+`run.sh` takes one or more testcase directories. It writes
+`out/<mode>/<case>.structure` and the run log `out/<mode>/<case>.log`, and prints
+the exit code, wall time and score of each case.
 
-```sh
-CUDA_VISIBLE_DEVICES=0 gpu/run_flow.sh <testcase_dir> <output_file>       # research mode, no deadline
-FLOW_MODE=contest CUDA_VISIBLE_DEVICES=0 gpu/run_flow.sh <case> <out>     # 600 s contest limit
-DEVICE=cpu gpu/run_flow.sh <case> <out>                                   # same settings, C++/OpenMP trainer
-```
+| mode | what runs |
+|---|---|
+| `cpu` (default) | `./cadd0037`, the C++/OpenMP flow under the contest time budget |
+| `gpu` | every optimization stage on the GPU, research schedule, no deadline |
+| `gpu-contest` | the GPU flow under the 600 s contest limit |
+| `cpu-research` | the `gpu` mode's research schedule, trained by the C++/OpenMP engine; the CPU baseline of the speedup study |
 
 Research mode uses the unpruned graph, the full epoch schedule and no time
-budget. Run statistics are printed to stderr as `[TIME] stage=...` lines.
+budget. The underlying commands are `./cadd0037 <case> <out>` and
+`gpu/run_flow.sh <case> <out>` (with `FLOW_MODE` and `DEVICE`). Stage times are
+logged as `[TIME] stage=...` lines. `run_all.sh` runs `./cadd0037` on every
+testcase directory and prints score, legality and runtime.
 
 ### Main settings
 
