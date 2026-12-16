@@ -1,0 +1,27 @@
+run,start,end,n_samples,n_distinct_times,max_total_cpu_pct,load_before
+../speedup_rerun/full/cpu64/benchmark16.r1.meta,2026-12-01 09:10:01.535843,2026-12-01 09:17:37,0,0,0,1.37
+../speedup_rerun/full/cpu64/benchmark17.r1.meta,2026-12-01 09:26:40.691782,2026-12-01 09:46:00,22,22,101.0,1.06
+../speedup_rerun/full/cpu64/benchmark18.r1.meta,2026-12-01 09:54:27.619215,2026-12-01 10:13:02,39,39,101.0,3.27
+../speedup_rerun/full/cpu64/benchmark19.r1.meta,2026-12-01 10:23:11.783078,2026-12-01 10:47:03,51,50,185.7,3.06
+../speedup_rerun/full/cpu64/testcase0.r1.meta,2026-12-01 09:04:59.527970,2026-12-01 09:05:17,0,0,0,1.48
+../speedup_rerun/full/gpu/benchmark16.r1.meta,2026-12-01 09:05:57.222378,2026-12-01 09:10:01,0,0,0,7.94
+../speedup_rerun/full/gpu/benchmark17.r1.meta,2026-12-01 09:19:36.669979,2026-12-01 09:26:40,0,0,0,7.23
+../speedup_rerun/full/gpu/benchmark18.r1.meta,2026-12-01 09:47:40.231212,2026-12-01 09:54:28,16,14,164.5,7.26
+../speedup_rerun/full/gpu/benchmark19.r1.meta,2026-12-01 10:14:42.783721,2026-12-01 10:23:12,18,18,101.0,7.95
+../speedup_rerun/full/gpu/testcase0.r1.meta,2026-12-01 09:03:02.123258,2026-12-01 09:05:00,0,0,0,1.47
+../speedup_rerun/throughput/cpu64/benchmark17.r1.meta,2026-12-01 08:48:33.352493,2026-12-01 08:52:11,0,0,0,0.99
+../speedup_rerun/throughput/cpu64/benchmark18.r1.meta,2026-12-01 08:55:45.180354,2026-12-01 08:59:53,0,0,0,1.56
+../speedup_rerun/throughput/gpu/benchmark17.r1.meta,2026-12-01 08:53:11.555691,2026-12-01 08:55:45,0,0,0,7.15
+../speedup_rerun/throughput/gpu/benchmark18.r1.meta,2026-12-01 09:00:23.020314,2026-12-01 09:03:00,0,0,0,7.00
+determinism/det/r1/benchmark16.meta,2026-12-01 08:21:42.197152,2026-12-01 08:22:54,0,0,0,0.05
+determinism/det/r1/benchmark19.meta,2026-12-01 08:22:54.889236,2026-12-01 08:25:47,0,0,0,0.82
+determinism/det/r2/benchmark16.meta,2026-12-01 08:29:37.732998,2026-12-01 08:30:51,0,0,0,1.02
+determinism/det/r2/benchmark19.meta,2026-12-01 08:33:51.442159,2026-12-01 08:36:44,0,0,0,6.97
+determinism/det/r3/benchmark16.meta,2026-12-01 08:40:35.129349,2026-12-01 08:41:47,0,0,0,1.31
+determinism/det/r3/benchmark19.meta,2026-12-01 08:41:47.676055,2026-12-01 08:44:41,0,0,0,1.70
+determinism/nondet/r1/benchmark16.meta,2026-12-01 08:25:46.637508,2026-12-01 08:26:52,0,0,0,1.02
+determinism/nondet/r1/benchmark19.meta,2026-12-01 08:26:53.040178,2026-12-01 08:29:37,0,0,0,1.13
+determinism/nondet/r2/benchmark16.meta,2026-12-01 08:36:43.735479,2026-12-01 08:37:49,0,0,0,1.51
+determinism/nondet/r2/benchmark19.meta,2026-12-01 08:37:49.923089,2026-12-01 08:40:35,0,0,0,1.22
+determinism/nondet/r3/benchmark16.meta,2026-12-01 08:44:41.534869,2026-12-01 08:45:47,0,0,0,1.28
+determinism/nondet/r3/benchmark19.meta,2026-12-01 08:45:47.323845,2026-12-01 08:48:31,0,0,0,1.59

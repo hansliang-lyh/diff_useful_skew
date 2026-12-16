@@ -1,0 +1,12 @@
+benchmark16 det topology_interp median 48.8 range 48.7 48.8
+benchmark16 det sizing_interp median 21.0 range 21.0 21.0
+benchmark16 det sizing_prob median 26.4 range 26.4 26.4
+benchmark16 nondet topology_interp median 38.1 range 38.1 38.1
+benchmark16 nondet sizing_interp median 16.9 range 16.9 16.9
+benchmark16 nondet sizing_prob median 19.9 range 19.9 20.0
+benchmark19 det topology_interp median 98.0 range 97.9 98.0
+benchmark19 det sizing_interp median 41.1 range 41.0 41.1
+benchmark19 det sizing_prob median 53.6 range 53.6 53.7
+benchmark19 nondet topology_interp median 83.9 range 83.8 83.9
+benchmark19 nondet sizing_interp median 35.3 range 35.2 35.3
+benchmark19 nondet sizing_prob median 44.7 range 44.7 44.7

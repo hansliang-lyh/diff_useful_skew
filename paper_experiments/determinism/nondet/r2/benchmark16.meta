@@ -1,0 +1,13 @@
+mode=nondet
+repeat=2
+case=benchmark16
+GPU_TRAINER_ARGS=--nondeterministic
+threads=64
+cpus=0-63
+schedule=TOPOLOGY_EPOCHS=300 SIZING_EPOCHS=600 SIZING_INTERP_EPOCHS=300
+exit_code=0
+wall_sec=65.264521038
+load_before=1.51
+date=2026-12-01T08:37:49+08:00
+host=lab-server
+git=790566a

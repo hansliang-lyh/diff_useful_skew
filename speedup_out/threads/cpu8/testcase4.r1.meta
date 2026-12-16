@@ -1,0 +1,16 @@
+config=cpu8
+case=testcase4
+repeat=1
+device=cpu
+threads=8
+cpus=0-7
+env=TOPOLOGY_EPOCHS=300 SIZING_EPOCHS=600 SIZING_INTERP_EPOCHS=300
+exit_code=0
+wall_sec=11.637791741
+load_before=4.84
+load_after=6.39
+date=2026-11-30T20:19:01+08:00
+host=lab-server
+cpu=AMD EPYC 9575F 64-Core Processor
+gpu=NVIDIA GeForce RTX 5090
+git=790566a

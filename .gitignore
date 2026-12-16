@@ -1,0 +1,31 @@
+cadd0037
+checker
+*.log
+tcl9.0.4/
+build/
+.tmp/
+run_all_out/
+.local-tools/
+# Locally generated stress testcases and Python cache.
+testcase0_20x/
+testcase4_10x/
+tools/__pycache__/
+gpu/__pycache__/
+
+# Benchmark output from scale_test.sh / ad-hoc runs (hundreds of MB of .structure files).
+scale_test_out/
+newbin_out/
+
+# Contest benchmarks from D_testcase.zip (Google Drive); local only, too large for GitHub.
+benchmark*/
+
+# Python venv for the GPU (PyTorch) research prototype.
+.venv/
+# Golden timing exports for the GPU prototype (regenerate with TIMING_EXPORT_DIR).
+gpu_exports/
+# Stage inputs/outputs of the GPU trainer (gpu/run_flow.sh).
+gpu_work/
+results_archive/
+
+# Python bytecode.
+__pycache__/

@@ -1,0 +1,16 @@
+config=gpu
+case=testcase0
+repeat=1
+device=gpu
+threads=64
+cpus=0-63
+env=
+exit_code=0
+wall_sec=117.876741979
+load_before=1.47
+load_after=1.48
+date=2026-12-01T09:05:00+08:00
+host=lab-server
+cpu=AMD EPYC 9575F 64-Core Processor
+gpu=NVIDIA GeForce RTX 5090
+git=790566a

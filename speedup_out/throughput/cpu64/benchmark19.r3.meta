@@ -1,0 +1,16 @@
+config=cpu64
+case=benchmark19
+repeat=3
+device=cpu
+threads=64
+cpus=0-63
+env=TOPOLOGY_EPOCHS=300 SIZING_EPOCHS=600 SIZING_INTERP_EPOCHS=300
+exit_code=0
+wall_sec=287.706164018
+load_before=1.59
+load_after=12.32
+date=2026-12-01T00:17:42+08:00
+host=lab-server
+cpu=AMD EPYC 9575F 64-Core Processor
+gpu=NVIDIA GeForce RTX 5090
+git=790566a

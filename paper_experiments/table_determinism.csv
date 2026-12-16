@@ -1,0 +1,15 @@
+case,setting,stage,median_ms_per_iter,min_ms,max_ms,runs_identical,note
+benchmark16,det,topology_interp,48.8,48.7,48.8,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark16,det,sizing_interp,21.0,21.0,21.0,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark16,det,sizing_prob,26.4,26.4,26.4,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark16,nondet,topology_interp,38.1,38.1,38.1,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark16,nondet,sizing_interp,16.9,16.9,16.9,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark16,nondet,sizing_prob,19.9,19.9,20.0,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark16,det vs nondet,all stages,,,,False,hashes identical between settings
+benchmark19,det,topology_interp,98.0,97.9,98.0,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark19,det,sizing_interp,41.1,41.0,41.1,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark19,det,sizing_prob,53.6,53.6,53.7,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark19,nondet,topology_interp,83.9,83.8,83.9,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark19,nondet,sizing_interp,35.3,35.2,35.3,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark19,nondet,sizing_prob,44.7,44.7,44.7,True,"16 hashes per run, sha256 of best_*.npy and final structure"
+benchmark19,det vs nondet,all stages,,,,True,hashes identical between settings

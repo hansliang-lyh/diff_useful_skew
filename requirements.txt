@@ -1,0 +1,4 @@
+# Versions used for the paper (Python 3.12, CUDA 12.8 build of PyTorch).
+torch==2.11.0
+numpy==2.5.4
+matplotlib==3.11.2

@@ -1,0 +1,13 @@
+mode=det
+repeat=3
+case=benchmark16
+GPU_TRAINER_ARGS=
+threads=64
+cpus=0-63
+schedule=TOPOLOGY_EPOCHS=300 SIZING_EPOCHS=600 SIZING_INTERP_EPOCHS=300
+exit_code=0
+wall_sec=71.870650611
+load_before=1.31
+date=2026-12-01T08:41:47+08:00
+host=lab-server
+git=790566a
